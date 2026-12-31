@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas 2026 - Memories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg-1:#2a0845;--bg-2:#6441a5;--accent-1:#ff2e93;--accent-2:#7b2cbf;--card-bg:#fff;--text-dark:#2c1654}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Tahoma,sans-serif}
+body{min-height:100vh;background:linear-gradient(160deg,var(--bg-1),var(--bg-2));color:#fff;overflow-x:hidden;padding-bottom:50px}
+.snowflakes{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snowflake{position:absolute;top:-20px;color:rgba(255,255,255,.85);animation:fall linear infinite;user-select:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+.lights{position:sticky;top:0;z-index:20;display:flex;justify-content:space-around;padding:10px 8px;background:rgba(15,4,28,.55);backdrop-filter:blur(6px)}
+.bulb{width:14px;height:14px;border-radius:50%;animation:blink 1.2s infinite alternate}
+.bulb:nth-child(5n+1){background:#ff3b30}
+.bulb:nth-child(5n+2){background:#ffcc00;animation-delay:.25s}
+.bulb:nth-child(5n+3){background:#34c759;animation-delay:.5s}
+.bulb:nth-child(5n+4){background:#00c7be;animation-delay:.75s}
+.bulb:nth-child(5n+5){background:#ff2d55;animation-delay:1s}
+@keyframes blink{from{opacity:.35;transform:scale(.9)}to{opacity:1;transform:scale(1.15)}}
+.container{position:relative;z-index:5;max-width:440px;margin:22px auto 0;padding:0 16px}
+.screen{display:none;animation:fadeIn .45s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:var(--card-bg);color:var(--text-dark);border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 18px 45px rgba(0,0,0,.35)}
+.badge{display:inline-block;background:linear-gradient(90deg,var(--accent-2),var(--accent-1));color:#fff;font-weight:700;padding:8px 26px;border-radius:999px;font-size:1.1rem;margin-bottom:14px}
+.tree{font-size:4rem;margin:6px 0 10px}
+.title-script{font-size:2rem;font-weight:800;color:#9d174d;margin-bottom:6px}
+.subtitle{color:#6b21a8;margin-bottom:18px}
+input[type=password]{width:100%;padding:14px 18px;border-radius:999px;border:2px solid #e9d5ff;text-align:center;font-size:1.1rem;outline:none;margin-bottom:14px}
+.btn{width:100%;border:none;border-radius:999px;padding:14px 20px;font-size:1.08rem;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--accent-2),var(--accent-1));cursor:pointer}
+.error-msg{color:#e11d48;min-height:22px;margin-bottom:8px;font-weight:600}
+.emoji-row{display:flex;justify-content:space-around;font-size:1.5rem;margin-top:18px}
+.letter-text{line-height:1.95;white-space:pre-line;margin:14px 0 22px;color:#3b0764}
+.section-heading{text-align:center;font-size:1.65rem;font-weight:800;margin:10px 0 16px}
+.memory-card{background:#fff;color:var(--text-dark);border-radius:22px;padding:12px;margin-bottom:18px;text-align:center}
+.memory-caption{margin-top:10px;font-weight:700;color:#4c1d95}
+.final-note{text-align:center;margin:22px 0 12px;font-size:1.15rem;font-weight:700}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.count div{background:#f5f0ff;border-radius:14px;padding:14px 4px;color:#6b21a8;font-size:13px}
+.count b{display:block;font-size:25px;color:#9d174d}
+.flip{perspective:1000px;height:360px;margin-bottom:18px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;overflow:hidden}
+.flip-front{background:#fff;padding:12px 12px 8px;display:flex;flex-direction:column}
+.flip-front img{width:100%;flex:1;min-height:0;object-fit:cover;border-radius:16px;display:block}
+.month{font-family:'Great Vibes',cursive;font-size:2.4rem;line-height:1.2;color:#9d174d;text-align:center;direction:ltr;padding-top:4px}
+.flip-front span{position:absolute;top:22px;right:50%;transform:translateX(50%);background:rgba(0,0,0,.65);color:#fff;padding:5px 14px;border-radius:999px;font-size:13px;white-space:nowrap}
+.flip-back{background:#fff;color:var(--text-dark);transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;font-size:1.15rem;font-weight:700;line-height:1.9;text-align:center}
+.flip-back .month{margin-bottom:10px}
+.flip-back small{color:#888;font-size:13px;font-weight:400;margin-top:14px}
+.player{background:#f5f0ff;border-radius:16px;padding:16px;margin-top:6px}
+.disc{width:86px;height:86px;border-radius:50%;margin:0 auto 12px;background:radial-gradient(circle,#ff2e93 0 18%,#2c1654 19% 68%,#4c1d95 69%);display:grid;place-items:center;font-size:28px}
+.disc.playing{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.progress{height:8px;background:#e9d5ff;border-radius:99px;overflow:hidden;margin:14px 0 8px;cursor:pointer}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent-2),var(--accent-1))}
+.times{display:flex;justify-content:space-between;color:#6b21a8;font-size:13px;direction:ltr}
+.play-btn{width:64px;height:64px;border-radius:50%;border:none;background:linear-gradient(90deg,var(--accent-2),var(--accent-1));color:#fff;font-size:26px;cursor:pointer;margin-top:10px}
+.heart-pop{position:fixed;z-index:999;pointer-events:none;transform:translate(-50%,-50%);animation:heartFly 1.4s ease-out forwards;user-select:none}
+@keyframes heartFly{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--drift)),-180px) scale(1.4) rotate(var(--rot))}
+}
+</style>
+</head>
+<body>
+<div class="lights" id="lights"></div>
+<div class="snowflakes" id="snowflakes"></div>
+
+<div class="container">
+  <section class="screen active" id="screen-lock">
+    <div class="card">
+      <div class="badge">2026</div>
+      <div class="tree">🎄</div>
+      <div class="title-script">Christmas</div>
+      <div class="subtitle">enter password</div>
+      <input type="password" id="passwordInput" placeholder="Password">
+      <div class="error-msg" id="errorMsg"></div>
+      <button class="btn" id="unlockBtn">🔓 unlock</button>
+      <div class="emoji-row"><span>⛄</span><span>💖</span><span>🎅</span><span>🎁</span><span>🎄</span></div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-letter">
+    <div class="card">
+      <div style="font-size:2.2rem">✉️</div>
+      <h2 class="title-script">اكتب الاسم هنا</h2>
+      <div class="letter-text" id="openingLetter"></div>
+      <button class="btn" id="startJourneyBtn">✨ start journey ✨</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-memories">
+    <div style="text-align:center">
+      <div class="badge">✨ Christmas 2026 ✨</div>
+      <div class="tree">🎄</div>
+    </div>
+    <h2 class="section-heading">Our Beautiful Memories</h2>
+
+    <div class="memory-card">
+      <div class="memory-caption">بقالنا مع بعض</div>
+      <div class="count">
+        <div><b id="d">92</b>أيام</div>
+        <div><b id="h">09</b>ساعات</div>
+        <div><b id="m">04</b>دقيقة</div>
+        <div><b id="s">30</b>ثانية</div>
+      </div>
+    </div>
+
+    <div class="memory-card">
+      <div class="player">
+        <div id="disc" class="disc">🎵</div>
+        <audio id="audio" src="WhatsApp Audio 2026-12-31 at 15.58.04.mpeg" preload="metadata"></audio>
+        <div class="progress" id="progress"><div class="bar" id="bar"></div></div>
+        <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+        <button class="play-btn" id="playBtn">▶</button>
+      </div>
+      <div class="memory-caption">اكل ما اسمعها افكر فيكي</div>
+    </div>
+
+    <div id="memoriesList"></div>
+
+    <div class="final-note">✨ فيه حاجة مهمة ✨</div>
+    <button class="btn" id="finalBtn">❤️ press ❤️</button>
+    <div class="emoji-row"><span>⛄</span><span>💖</span><span>🎅</span><span>💎</span><span>🎄</span></div>
+  </section>
+
+  <section class="screen" id="screen-final">
+    <div style="text-align:center">
+      <div class="badge">✨ Christmas 2026 ✨</div>
+      <div class="tree">🎄</div>
+      <h2 class="section-heading">اكتب العنوان هنا</h2>
+    </div>
+    <div class="card">
+      <div class="letter-text" id="finalLetter"></div>
+      <button class="btn" id="restartBtn">🎄 Restart Journey 🎁</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const CONFIG={
+  password:"love",
+  openingLetter:`ا🤍🥹 حبيت أقولك إن وجودك في حياتي من أجمل الحاجات اللي حصلتلي، وإن كل يوم بيعدي وأنا معاك بحس إني محظوظ بالنعمة الحلوة دي ❤️🫂 بدعي ربنا دايمًا يحفظك من كل شر، ويبعد عن قلبك أي حزن، ويرزقك فرحة تنسيك كل تعب، ويحققلك كل اللي نفسك فيه وأكتر 🤲🏻🌸 يا رب تفضل ضحكتك منورة وشك، وقلبك مليان راحة ورضا، ومتعديش عليك لحظة تكون فيها مكسور أو وحيد، وأفضل دايمًا جنبك في كل خطوة، أشاركك فرحتك وأهون عليك أي صعب، ونعيش سوا أيام أحلى من كل اللي حلمنا بيه ❤️💍 ربنا يخليك ليا، ويديم ما بينا المودة والرحمة، ويكتب لينا عمر طويل وإحنا في ضهر بعض، لأن وجودك في عمري دعوة حلوة نفسي تفضل مستجابة العمر كله 🥹❤️🦋`,
+  finalLetter:`*سأبقى معك وبك ولك وإليك، سأبقى أخاف عليك أكثر من نفسي، سأبقى أدعو لك قبل أن أدعو لي، فقد صرت أنت أغلى ما أملك في حياتي🫂♥️♥️♥️.*`,
+
+  memories:[
+    {
+      month:"January",
+      src:"WhatsApp Image 2026-12-31 at 15.49.36.jpeg",
+      caption:" في حلاه كده January "
+    },
+    {
+      month:"February",
+      src:"WhatsApp Image 2026-12-31 at 15.49.37 (1).jpeg",
+      caption:" بحبك ي اغلي ما في حياتي February "
+    },
+    {
+      month:"March",
+      src:"WhatsApp Image 2026-12-31 at 15.49.37 (2).jpeg",
+      caption:"اMarch احلي نصيب في الدنيا"
+    },
+    {
+      month:"April",
+      src:"WhatsApp Image 2026-12-31 at 15.49.37 (3).jpeg",
+      caption:"   April ي بخت قلبي بيكي "
+    },
+    {
+      month:"May",
+      src:"WhatsApp Image 2026-12-31 at 15.49.37.jpeg",
+      caption:"انتي حياتي كلها May "
+    },
+    {
+      month:"June",
+      src:"WhatsApp Image 2026-12-31 at 15.50.32 (1).jpeg",
+      caption:"الحاجه الحلوه اللي في حياتي  June "
+    },
+    {
+      month:"July",
+      src:"WhatsApp Image 2026-12-31 at 15.50.32.jpeg",
+      caption:" بحبككككككك اووووويJuly "
+    },
+    {
+      month:"August",
+      src:"WhatsApp Image 2026-12-31 at 15.50.33 (1).jpeg",
+      caption:" بحبك في نهايه 2026 وفي بدايه 2027August "
+    },
+    {
+      month:"September",
+      src:"WhatsApp Image 2026-12-31 at 15.50.33 (2).jpeg",
+      caption:"  انتي اماني وراحتي في الدنيا كلها  September "
+    },
+    {
+      month:"October",
+      src:"WhatsApp Image 2026-12-31 at 15.50.33 (3).jpeg",
+      caption:"يــا بــخــت قــلــبــي بــيــك، ويــا حــظ عــمــري إنــك فــيــه ❤️🥹 إنت الــحــب الــلــي مــلــوش شــبــه، والــحــلــم الــلــي بــدعــي يــفــضــل حــقــيــقــة، والــنــعــمــة الــلــي بــحــمــد ربــنــا عــلــيــهــا كــل يــوم ❤️🫂 مــهــمــا كــتــبــت ومــهــمــا قــلــت، هــيــفــضــل جــوايــا كــلام حــب أكــتــر مــن إن الــحــروف تــوصــفــه.. أنــا بــحــبــك قــد الــدنــيــا وكــل الــلــي فــيــهــا، ويــارب أفــضــل جــنــبــك وتــفــضــل لــيــا لآخــر الــعــمــر ❤️🔐💍   October "
+    },
+    {
+      month:"November",
+      src:"WhatsApp Image 2026-12-31 at 15.50.33.jpeg",
+      caption:"*انتي مش مجرد بنت في حياتي دا انتي حياتي كلها و انا من أول يوم شوفتك فيه فيه و انا حاسس اني لقيت الجزء الي ناقص مني الي طول عمري بدور عليها انتي دخلتي حياتي غيرتي كل حاجة جوايا خليتيني احب التفاصيل الصغيرة و اضحك من قلبي لمجرد ما افتكر انك جنبي كل لحظة معاكي بالنسبالي عمر كامل مليان سعادة انا عارف ان الدنيا مش علطول سهلة و بيبقى فيه مشاكل بس بنتعاتب علطول و الزعل مش بيبات بينا عشان مفيش حاجة في الدنيا كلها تستاهل اني أخسرك يا نور عيني لإن انتي اغلى حاجة في حياتي و اجمل من اي كلام ممكن يتقال والله انا بحبك بطريقة يمكن لو قعدت عمر فوق عمري مش هعرف اوصفها بس كل الي اقدر اقولهولك انك سبب راحتي و سبب ابتسامتي و انك اغلى حلم لتحقق في حياتي انتي عارفة أن وجودك في حياتي هو أجمل حاجة حصلتلي من يوم مع عرفتك و حياتي بقت هادية و بقول اكيد ربنا بعتها ليا عشان تطمني انتي الراحة الي بدور عليها طول عمري و حنيتك عليا بتنسيني التعب و كل ما تبعدي بحس اني ناقصني روحي و ببقى مش طايق نفسي و كل ما بتضحكي بحس ان الدنيا ضحكتيلي بحبك في كل حال في فرحك و زعلك و صمتك و كلامك 💕💕💕💕💕💕💕💕💕💕💕💝💝🔏🫂🌍*اNovember "
+    },
+    {
+      month:"December",
+      src:"WhatsApp Image 2026-12-31 at 15.49.37 (3).jpeg",
+      caption:"  بحبك في كل ايام حياتي  December "
+    }
+  ]
+};
+
+openingLetter.textContent=CONFIG.openingLetter;
+finalLetter.textContent=CONFIG.finalLetter;
+
+CONFIG.memories.forEach(item=>{
+  const flip=document.createElement("div");
+  flip.className="flip";
+  flip.onclick=()=>flip.classList.toggle("flipped");
+  flip.innerHTML=`
+    <div class="flip-inner">
+      <div class="flip-front">
+        <img src="${item.src}" alt="">
+        <span>اضغط لقلب الصورة 🔄</span>
+        <div class="month">${item.month}</div>
+      </div>
+      <div class="flip-back">
+        <div class="month">${item.month}</div>
+        <p></p>
+        <small>اضغط تاني عشان ترجع</small>
+      </div>
+    </div>`;
+  flip.querySelector(".flip-back p").textContent=item.caption;
+  memoriesList.appendChild(flip);
+});
+
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function unlock(){
+  if(passwordInput.value.trim()===CONFIG.password){
+    errorMsg.textContent="";
+    showScreen("screen-letter");
+  }else errorMsg.textContent="الباسورد غلط، جرّب تاني";
+}
+unlockBtn.addEventListener("click",unlock);
+passwordInput.addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+startJourneyBtn.addEventListener("click",()=>showScreen("screen-memories"));
+finalBtn.addEventListener("click",()=>showScreen("screen-final"));
+restartBtn.addEventListener("click",()=>{passwordInput.value="";showScreen("screen-lock")});
+
+const audio=document.getElementById('audio');
+function fmt(t){if(!t||isNaN(t))return"0:00";return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,'0')}
+playBtn.addEventListener("click",()=>{
+  if(audio.paused){audio.play();playBtn.textContent="❚❚";disc.classList.add('playing')}
+  else{audio.pause();playBtn.textContent="▶";disc.classList.remove('playing')}
+});
+audio.addEventListener('loadedmetadata',()=>dur.textContent=fmt(audio.duration));
+audio.addEventListener('timeupdate',()=>{
+  cur.textContent=fmt(audio.currentTime);
+  bar.style.width=(audio.currentTime/audio.duration*100||0)+"%";
+});
+audio.addEventListener('ended',()=>{playBtn.textContent="▶";disc.classList.remove('playing')});
+progress.addEventListener('click',e=>{
+  const r=progress.getBoundingClientRect();
+  audio.currentTime=((e.clientX-r.left)/r.width)*audio.duration;
+});
+
+const BASE=((92*24+9)*60+4)*60+30;
+let start=localStorage.getItem('counterStart');
+if(!start){start=Date.now();localStorage.setItem('counterStart',start)}
+function updateCounter(){
+  let total=BASE+Math.floor((Date.now()-start)/1000);
+  d.textContent=String(Math.floor(total/86400)).padStart(2,'0');
+  h.textContent=String(Math.floor(total/3600)%24).padStart(2,'0');
+  m.textContent=String(Math.floor(total/60)%60).padStart(2,'0');
+  s.textContent=String(total%60).padStart(2,'0');
+}
+updateCounter();
+setInterval(updateCounter,1000);
+
+const HEARTS=["❤️","💖","💗","💓","💕","🩷"];
+document.addEventListener("pointerdown",e=>{
+  for(let i=0;i<6;i++){
+    const heart=document.createElement("div");
+    heart.className="heart-pop";
+    heart.textContent=HEARTS[Math.floor(Math.random()*HEARTS.length)];
+    heart.style.left=e.clientX+"px";
+    heart.style.top=e.clientY+"px";
+    heart.style.fontSize=(16+Math.random()*22)+"px";
+    heart.style.setProperty("--drift",(Math.random()*120-60)+"px");
+    heart.style.setProperty("--rot",(Math.random()*60-30)+"deg");
+    heart.style.animationDelay=(i*0.05)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),1600);
+  }
+});
+
+for(let i=0;i<12;i++){
+  const b=document.createElement("div");b.className="bulb";lights.appendChild(b);
+}
+for(let i=0;i<28;i++){
+  const f=document.createElement("div");f.className="snowflake";f.textContent="❄";
+  f.style.left=Math.random()*100+"vw";
+  f.style.fontSize=(10+Math.random()*14)+"px";
+  f.style.animationDuration=(5+Math.random()*7)+"s";
+  f.style.animationDelay=(Math.random()*5)+"s";
+  snowflakes.appendChild(f);
+}
+</script>
+</body>
+</html>
